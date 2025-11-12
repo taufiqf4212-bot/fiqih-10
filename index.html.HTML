@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fikih Kelas X — Pentingnya Ṭahārah</title>
+  <meta name="description" content="Media pembelajaran interaktif Fikih Kelas 10 — Materi: Pentingnya Ṭahārah (Kesucian) dalam Islam" />
+  <meta name="author" content="Kelompok 8 — Guru PAI" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800&family=Amiri&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8fbfa;
+      --card:#ffffff;
+      --accent:#2563eb;
+      --soft:#7dd3fc;
+      --muted:#6b7280;
+      --accent-2:#065f46;
+      --ornament: rgba(2,6,23,0.06);
+      font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff 60%);color:#0f172a}
+    header{padding:28px 20px 10px;display:flex;align-items:center;gap:16px}
+    .logo{width:68px;height:68px;border-radius:14px;background:var(--ornament);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .logo h1{font-family:'Amiri';font-size:28px;margin:0;color:var(--accent-2)}
+    .title{display:flex;flex-direction:column}
+    .title small{color:var(--muted)}
+    main{max-width:1100px;margin:18px auto;padding:18px}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
+    @media (max-width:980px){.grid{grid-template-columns:1fr} .right-col{order:2}}
+    .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 6px 18px rgba(12,15,30,0.06)}
+    h2{margin-top:0;color:var(--accent-2)}
+    .kd{background:linear-gradient(90deg,#ecfccb,#f0f9ff);padding:8px 12px;border-radius:10px;font-weight:700;color:#064e3b}
+    .question{padding:12px;border-radius:10px;border:1px solid #eef2ff;margin-bottom:10px}
+    .options{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+    .opt{padding:10px;border-radius:8px;border:1px solid #e6eefc;cursor:pointer}
+    .opt:hover{background:var(--ornament)}
+    .opt.selected{background:linear-gradient(90deg,#e0f2fe,#e6fffa);border-color:var(--accent)}
+    .correct{border-color:green;background:#ecfdf5}
+    .wrong{border-color:#f43f5e;background:#fff1f2}
+    .progress{height:10px;background:#eef2ff;border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%}
+    footer{max-width:1100px;margin:18px auto;padding:12px;color:var(--muted);font-size:13px;text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>﷽</h1></div>
+    <div class="title">
+      <h3>Fikih — Kelas X</h3>
+      <small>Materi: Pentingnya Ṭahārah</small>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Kuis Interaktif: Pentingnya Ṭahārah</h2>
+      <div id="quiz">
+        <div class="progress"><i id="prog-bar"></i></div>
+        <div id="questions"></div>
+        <button id="check">Periksa Jawaban</button>
+        <button id="next">Berikutnya</button>
+        <button id="reset">Ulangi</button>
+        <div id="result"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Dibuat oleh: Kelompok 8 — Guru PAI • Madrasah Aliyah</footer>
+  <script>
+    const QUESTIONS = [
+      {q:'Ṭahārah secara istilah berarti…',opts:['Membersihkan hati dari dendam','Menghilangkan hadas dan najis agar sah beribadah','Membersihkan rumah dan lingkungan','Menjaga kebersihan pakaian'],a:1},
+      {q:'Hadas kecil disucikan dengan…',opts:['Ghusl (mandi wajib)','Wudu','Tayammum','Istinja’'],a:1},
+      {q:'Jika tidak ada air, cara bersuci yang diperbolehkan adalah…',opts:['Ghusl','Tayammum','Mencari sumber air','Menunggu sampai ada air'],a:1},
+      {q:'Dalil yang menyebut "Kebersihan adalah sebagian dari iman" diriwayatkan oleh…',opts:['Bukhari','Tirmidzi','Muslim','Abu Dawud'],a:2},
+      {q:'Langkah pertama wudu yang disyariatkan adalah…',opts:['Mencuci kaki','Mengusap kepala','Niat','Berkumur'],a:2},
+      {q:'Air yang dapat digunakan untuk bersuci disebut…',opts:['Air najis','Air musta’mal','Air mutlak','Air tercemar'],a:2},
+      {q:'Najis yang berat disebut…',opts:['Mutawassithah','Mukhafafah','Mughallazhah','Mubarakah'],a:2},
+      {q:'Berwudu sebelum salat termasuk ṭahārah dari…',opts:['Najis','Hadas kecil','Hadas besar','Kotoran'],a:1},
+      {q:'Salah satu hikmah ṭahārah adalah…',opts:['Menjaga kesehatan jasmani','Menyombongkan diri','Agar dihormati orang','Mengikuti adat'],a:0},
+      {q:'Tayammum dilakukan dengan…',opts:['Air laut','Air hujan','Debu atau tanah suci','Minyak zaitun'],a:2}
+    ];
+
+    let i=0,ans=Array(QUESTIONS.length).fill(null);
+    const qDiv=document.getElementById('questions');
+    const bar=document.getElementById('prog-bar');
+
+    function render(n){
+      const d=QUESTIONS[n];
+      qDiv.innerHTML=`<div class='question'><b>Soal ${n+1}:</b> ${d.q}<div class='options'>${d.opts.map((o,j)=>`<div class='opt ${ans[n]==j?'selected':''}' onclick='choose(${n},${j})'>${o}</div>`).join('')}</div></div>`;
+      bar.style.width=((n)/QUESTIONS.length*100)+'%';
+    }
+    function choose(n,j){ans[n]=j;render(n)}
+    function check(){
+      let score=0;ans.forEach((a,j)=>{if(a===QUESTIONS[j].a)score++});
+      document.getElementById('result').innerHTML=`Skor: ${score}/${QUESTIONS.length}`;
+    }
+    function next(){i=(i+1)%QUESTIONS.length;render(i)}
+    function reset(){ans.fill(null);i=0;render(0);document.getElementById('result').innerHTML=''}
+    document.getElementById('check').onclick=check;
+    document.getElementById('next').onclick=next;
+    document.getElementById('reset').onclick=reset;
+    render(0);
+  </script>
+</body>
+</html>
